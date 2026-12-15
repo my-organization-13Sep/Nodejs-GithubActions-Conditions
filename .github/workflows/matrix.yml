@@ -6,6 +6,14 @@ jobs:
             matrix:
                 node-version: [14,18,20]
                 runner-os: ["ubuntu-latest","windows-latest"]
+                exclude:
+                    - node-version: 14
+                      runner-os: ubuntu-latest
+                    - node-version: 14
+                      runner-os: windows-latest
+                include:
+                    - node-version: 12
+                      runner-os: ubuntu-24.04
         runs-on: ${{ matrix.runner-os }}
         steps:
             - name: install node js
