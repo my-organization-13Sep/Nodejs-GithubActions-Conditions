@@ -1,0 +1,16 @@
+name: Matrix based workflow
+on: push
+jobs:
+    job-1:
+        strategy:
+            matrix:
+                node-version: [14,18,20]
+                runner-os: ["ubuntu-latest","windows-latest"]
+        runs-on: ${{ matrix.runner-os }}
+        steps:
+            - name: install node js
+              uses: actions/setup-node@v7
+              with:
+                node-version: ${{ matrix.node-version }}
+            - name: print node verison
+              run: node --version
